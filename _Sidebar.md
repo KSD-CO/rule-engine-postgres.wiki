@@ -11,40 +11,29 @@
 - [Backward Chaining](Backward-Chaining)
 - [GRL Syntax](GRL-Syntax)
 
-## Rule Repository
-- [Overview](Rule-Repository-Overview)
-- [Versioning](Rule-Versioning)
-- [Tagging](Rule-Tagging)
-- [Audit Trail](Audit-Trail)
+## Features
+- [Rule Repository](Rule-Repository-Overview)
+- [Event Triggers](Event-Trigger-Functions)
+- [Webhooks](Webhook-Overview) (v1.5.0+)
+- [External Data Sources](Data-Source-Overview) (v1.6.0+)
 
 ## API Reference
 - [Core Functions](Core-Functions)
 - [Repository Functions](Repository-Functions)
-- [Health & Monitoring](Health-and-Monitoring)
+- [Event Trigger Functions](Event-Trigger-Functions)
+- [Webhook Functions](Webhook-Functions)
+- [Data Source Functions](Data-Source-Functions)
 
-## Use Cases
-- [E-Commerce](Use-Case-ECommerce)
-- [Banking](Use-Case-Banking)
-- [Healthcare](Use-Case-Healthcare)
-- [SaaS Billing](Use-Case-SaaS)
-
-## Advanced
+## Performance & Operations
+- [Load Testing](Load-Testing)
 - [Performance Tuning](Performance-Tuning)
-- [Multi-Environment](Multi-Environment-Deployment)
-- [A/B Testing](AB-Testing)
-- [Integration](Integration-Patterns)
-
-## Operations
 - [Deployment](Deployment)
-- [Backup & Recovery](Backup-Recovery)
-- [Monitoring](Monitoring)
 - [Troubleshooting](Troubleshooting)
 
 ## Development
 - [Building from Source](Building-from-Source)
 - [Contributing](Contributing)
-- [Release Process](Release-Process)
 
 ---
 
-**v1.1.0** | [GitHub](https://github.com/KSD-CO/rule-engine-postgres)
+**v1.6.0** | [GitHub](https://github.com/KSD-CO/rule-engine-postgres)

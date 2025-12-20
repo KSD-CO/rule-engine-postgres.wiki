@@ -1,9 +1,10 @@
 # Rule Engine PostgreSQL - Documentation Wiki
 
-[![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)](https://github.com/KSD-CO/rule-engine-postgres/releases)
+[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](https://github.com/KSD-CO/rule-engine-postgres/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Performance](https://img.shields.io/badge/Performance-48.5k_TPS-brightgreen.svg)](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md)
 
-Production-ready PostgreSQL extension for executing business rules with forward/backward chaining and complete rule versioning.
+Production-ready PostgreSQL extension for executing business rules with forward/backward chaining, complete rule versioning, webhooks, and external data sources.
 
 ## 📚 Documentation Structure
 
@@ -17,39 +18,23 @@ Production-ready PostgreSQL extension for executing business rules with forward/
 - **[Backward Chaining](Backward-Chaining)** - Goal-driven reasoning with proof traces
 - **[GRL Syntax](GRL-Syntax)** - Grule Rule Language reference
 
-### Rule Repository (v1.1.0+)
-- **[Rule Repository Overview](Rule-Repository-Overview)** - Version control for rules
-- **[Rule Versioning](Rule-Versioning)** - Semantic versioning and activation
-- **[Rule Tagging](Rule-Tagging)** - Organization with tags (env, feature flags)
-- **[Audit Trail](Audit-Trail)** - Complete change history
+### Features
+- **[Rule Repository](Rule-Repository-Overview)** - Version control for rules (v1.1.0+)
+- **[Event Triggers](Event-Trigger-Functions)** - Automatic rule execution (v1.2.0+)
+- **[Webhooks](Webhook-Overview)** - HTTP callouts from rules (v1.5.0+)
+- **[External Data Sources](Data-Source-Overview)** - Fetch data from REST APIs (v1.6.0+) 🆕
 
 ### API Reference
 - **[Core Functions](Core-Functions)** - run_rule_engine, query_backward_chaining
-- **[Repository Functions](Repository-Functions)** - rule_save, rule_execute_by_name, etc.
-- **[Health & Monitoring](Health-and-Monitoring)** - Health checks, error codes
+- **[Repository Functions](Repository-Functions)** - rule_save, rule_execute_by_name
+- **[Webhook Functions](Webhook-Functions)** - HTTP callout functions
+- **[Data Source Functions](Data-Source-Functions)** - External API integration
 
-### Use Cases & Examples
-- **[E-Commerce](Use-Case-ECommerce)** - Dynamic pricing, discounts
-- **[Banking](Use-Case-Banking)** - Loan approval, credit scoring
-- **[Healthcare](Use-Case-Healthcare)** - Patient risk assessment
-- **[SaaS Billing](Use-Case-SaaS)** - Usage-based pricing tiers
-
-### Advanced Topics
+### Performance & Operations
+- **[Load Testing](Load-Testing)** - Benchmark results and testing guide 🆕
 - **[Performance Tuning](Performance-Tuning)** - Optimization strategies
-- **[Multi-Environment Deployment](Multi-Environment-Deployment)** - Dev/Staging/Prod
-- **[A/B Testing](AB-Testing)** - Version comparison strategies
-- **[Integration Patterns](Integration-Patterns)** - Application integration
-
-### Operations
-- **[Deployment](Deployment)** - Production deployment guide
-- **[Backup & Recovery](Backup-Recovery)** - Rule repository backup strategies
-- **[Monitoring](Monitoring)** - Metrics and observability
 - **[Troubleshooting](Troubleshooting)** - Common issues and solutions
-
-### Development
-- **[Building from Source](Building-from-Source)** - Compile extension
-- **[Contributing](Contributing)** - Development guidelines
-- **[Release Process](Release-Process)** - For maintainers
+- **[Deployment](Deployment)** - Production deployment guide
 
 ## 🚀 Quick Links
 
@@ -57,21 +42,52 @@ Production-ready PostgreSQL extension for executing business rules with forward/
 - **Issues**: [Report bugs](https://github.com/KSD-CO/rule-engine-postgres/issues)
 - **Discussions**: [Ask questions](https://github.com/KSD-CO/rule-engine-postgres/discussions)
 - **Releases**: [Download packages](https://github.com/KSD-CO/rule-engine-postgres/releases)
+- **Benchmarks**: [Performance Results](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md) 🆕
 
-## 📊 Current Version: 1.1.0
+## 📊 Current Version: 1.6.0
 
-### What's New
-- ✅ **Rule Repository** - Store, version, and manage rules in database
-- ✅ **Backward Chaining with Stored Rules** - Goal queries on versioned rules
-- ✅ **Complete Audit Trail** - Track all rule changes
-- ✅ **Tag-based Organization** - Environment tags, feature flags
-- ✅ **PostgreSQL 16 & 17 Support**
+### What's New in 1.6.0 🆕
+- 🔌 **External Data Sources** - Fetch data from REST APIs with caching and retry
+- 🔐 **AES-256 Encryption** - Secure credential storage with pgcrypto
+- 📊 **Performance Monitoring** - Cache stats, datasource analytics
+- ⚡ **Connection Pooling** - HTTP connection reuse (10 idle/host)
+- 🔄 **Auto Retry** - Exponential backoff for failed API calls
+
+### Previous Major Releases
+- **v1.5.0** - Webhook support with HTTP callouts and retry logic
+- **v1.4.0** - Testing framework with assertions and validation
+- **v1.3.0** - Rule sets and advanced templating
+- **v1.2.0** - Event triggers for automatic rule execution
+- **v1.1.0** - Rule repository with versioning and audit trail
 
 See [CHANGELOG](https://github.com/KSD-CO/rule-engine-postgres/blob/main/CHANGELOG.md) for full history.
+
+## ⚡ Performance
+
+**Latest Benchmark Results** (PostgreSQL 17.7 on Apple Silicon):
+
+| Scenario | Rules | Latency | Throughput |
+|----------|-------|---------|------------|
+| Simple rule | 1 | **0.1ms** | **48,589 TPS** |
+| Complex rules | 4 | **5.5ms** | **1,802 TPS** |
+| Enterprise ruleset | 100 | **162ms** | **62 TPS** |
+| Extreme batch | 500 | **420ms** | **12 TPS** |
+
+**Key Findings:**
+- ✅ **48,589 TPS** for simple rules - 38x faster than expected
+- ✅ **Sub-linear scaling** - 500 rules = only 0.84ms per rule
+- ✅ **0% failure rate** across 505,559 test transactions
+- ✅ **Production-ready** for all use cases
+
+📊 **[View Full Benchmark Report →](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md)**
 
 ## 💡 Example
 
 ```sql
+-- IMPORTANT: Install pgcrypto first (required for v1.6.0+)
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION rule_engine_postgre_extensions;
+
 -- Save a rule with versioning
 SELECT rule_save(
     'discount_rules',
@@ -89,16 +105,26 @@ SELECT rule_execute_by_name(
     'discount_rules',
     '{"Customer": {"orderTotal": 2500}}',
     NULL
+)::jsonb;
+-- Result: {"Customer": {"orderTotal": 2500, "discountPercent": 10}}
+
+-- Register external API (v1.6.0+)
+SELECT rule_datasource_register(
+    'fraud_api',
+    'https://api.fraud-check.example.com',
+    'api_key',
+    '{"Content-Type": "application/json"}'::JSONB,
+    'Fraud detection API',
+    5000,
+    300
 );
 
--- Query with backward chaining
-SELECT rule_can_prove_by_name(
-    'eligibility_rules',
-    '{"User": {"Age": 25}}',
-    'User.CanVote == true',
-    NULL
-);
--- Returns: true
+-- Set encrypted credentials
+SELECT rule_datasource_auth_set(1, 'api_key', 'your-secret-key');
+-- ✅ Credential stored encrypted using pgcrypto
+
+-- Fetch data (with caching)
+SELECT rule_datasource_fetch(1, '/v1/score/customer123', '{}'::JSONB);
 ```
 
 ## 🆘 Need Help?
@@ -106,9 +132,8 @@ SELECT rule_can_prove_by_name(
 - Check [Troubleshooting](Troubleshooting) page
 - Search [existing issues](https://github.com/KSD-CO/rule-engine-postgres/issues)
 - Ask in [Discussions](https://github.com/KSD-CO/rule-engine-postgres/discussions)
-- Read [FAQ](FAQ)
 
 ---
 
-**Last Updated**: December 6, 2025  
+**Last Updated**: December 19, 2025  
 **Maintainer**: [Ton That Vu](https://github.com/ttvuhm)

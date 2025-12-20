@@ -2,9 +2,10 @@
 
 ## Prerequisites
 
-- PostgreSQL 16 or 17
+- PostgreSQL 16, 17, or 18 (beta)
 - Ubuntu/Debian or macOS
 - `sudo` access for installation
+- `pgcrypto` extension (v1.6.0+ requirement)
 
 ## Quick Install (Ubuntu/Debian)
 
@@ -25,15 +26,15 @@ This script will:
 
 **PostgreSQL 17:**
 ```bash
-wget https://github.com/KSD-CO/rule-engine-postgres/releases/download/v1.1.0/postgresql-17-rule-engine_1.1.0_amd64.deb
-sudo dpkg -i postgresql-17-rule-engine_1.1.0_amd64.deb
+wget https://github.com/KSD-CO/rule-engine-postgres/releases/download/v1.6.0/postgresql-17-rule-engine_1.6.0_amd64.deb
+sudo dpkg -i postgresql-17-rule-engine_1.6.0_amd64.deb
 sudo apt-get install -f
 ```
 
 **PostgreSQL 16:**
 ```bash
-wget https://github.com/KSD-CO/rule-engine-postgres/releases/download/v1.1.0/postgresql-16-rule-engine_1.1.0_amd64.deb
-sudo dpkg -i postgresql-16-rule-engine_1.1.0_amd64.deb
+wget https://github.com/KSD-CO/rule-engine-postgres/releases/download/v1.6.0/postgresql-16-rule-engine_1.6.0_amd64.deb
+sudo dpkg -i postgresql-16-rule-engine_1.6.0_amd64.deb
 sudo apt-get install -f
 ```
 
@@ -43,39 +44,71 @@ Build from source (see [Building from Source](Building-from-Source)).
 
 ## Enable Extension
 
-After installation:
+**IMPORTANT:** Install `pgcrypto` first (required for v1.6.0+):
 
 ```sql
 -- Connect to your database
 psql -d your_database
 
+-- Install pgcrypto (required for credential encryption)
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 -- Create extension
 CREATE EXTENSION rule_engine_postgre_extensions;
 
 -- Verify installation
-SELECT extversion FROM pg_extension WHERE extname = 'rule_engine_postgre_extensions';
--- Should return: 1.1.0
+SELECT rule_engine_version();
+-- Should return: 1.6.0
 
 -- Test with simple rule
 SELECT run_rule_engine(
-    '{"value": 10}',
-    'rule "test" { when value > 5 then result = "OK"; }'
+    'rule "test" { when value > 5 then result = "OK"; }',
+    '{"value": 10}'
 );
 ```
 
-## Upgrading from v1.0.0
+## Upgrading to v1.6.0
+
+**IMPORTANT:** Install `pgcrypto` before upgrading:
 
 ```sql
+-- Install pgcrypto (required for v1.6.0+)
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 -- Upgrade extension
-ALTER EXTENSION rule_engine_postgre_extensions UPDATE TO '1.1.0';
+ALTER EXTENSION rule_engine_postgre_extensions UPDATE TO '1.6.0';
 
 -- Verify upgrade
-SELECT extversion FROM pg_extension WHERE extname = 'rule_engine_postgre_extensions';
+SELECT rule_engine_version();
+-- Should return: 1.6.0
 ```
 
-The Rule Repository schema will be created automatically.
+New features in v1.6.0:
+- External data sources with encrypted credentials
+- Enhanced caching with LRU algorithm
+- Connection pooling for HTTP requests
+- Performance monitoring views
 
 ## Troubleshooting
+
+### "nested CREATE EXTENSION is not supported"
+
+**Cause:** Extension v1.6.0+ requires `pgcrypto` to be installed first.
+
+**Solution:**
+```sql
+-- Drop extension if already installed
+DROP EXTENSION IF EXISTS rule_engine_postgre_extensions CASCADE;
+
+-- Install pgcrypto first
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
+-- Now install rule engine
+CREATE EXTENSION rule_engine_postgre_extensions;
+
+-- Verify installation
+SELECT rule_engine_version();
+```
 
 ### Extension not found
 
@@ -92,6 +125,7 @@ sudo systemctl restart postgresql@17
 
 ```sql
 -- Run as postgres user
+sudo -u postgres psql -d your_database -c "CREATE EXTENSION IF NOT EXISTS pgcrypto;"
 sudo -u postgres psql -d your_database -c "CREATE EXTENSION rule_engine_postgre_extensions;"
 ```
 
@@ -100,8 +134,10 @@ sudo -u postgres psql -d your_database -c "CREATE EXTENSION rule_engine_postgre_
 ```bash
 # Reinstall package
 sudo dpkg -r postgresql-17-rule-engine
-sudo dpkg -i postgresql-17-rule-engine_1.1.0_amd64.deb
+sudo dpkg -i postgresql-17-rule-engine_1.6.0_amd64.deb
 ```
+
+For more troubleshooting help, see [Troubleshooting](Troubleshooting).
 
 ---
 

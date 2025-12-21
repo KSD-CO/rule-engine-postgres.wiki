@@ -19,6 +19,7 @@
 
 ## API Reference
 - [Core Functions](Core-Functions)
+- [Built-in Functions](Built-in-Functions) 🆕 v1.7.0
 - [Repository Functions](Repository-Functions)
 - [Event Trigger Functions](Event-Trigger-Functions)
 - [Webhook Functions](Webhook-Functions)
@@ -36,4 +37,4 @@
 
 ---
 
-**v1.6.0** | [GitHub](https://github.com/KSD-CO/rule-engine-postgres)
+**v1.7.0** | [GitHub](https://github.com/KSD-CO/rule-engine-postgres)

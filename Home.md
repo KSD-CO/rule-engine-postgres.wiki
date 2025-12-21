@@ -1,10 +1,16 @@
 # Rule Engine PostgreSQL - Documentation Wiki
 
-[![Version](https://img.shields.io/badge/version-1.6.0-blue.svg)](https://github.com/KSD-CO/rule-engine-postgres/releases)
+[![Version](https://img.shields.io/badge/version-1.7.0-blue.svg)](https://github.com/KSD-CO/rule-engine-postgres/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Performance](https://img.shields.io/badge/Performance-48.5k_TPS-brightgreen.svg)](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md)
 
-Production-ready PostgreSQL extension for executing business rules with forward/backward chaining, complete rule versioning, webhooks, and external data sources.
+Production-ready PostgreSQL extension for executing business rules with **24 built-in functions**, forward/backward chaining, complete rule versioning, webhooks, and external data sources.
+
+> **🆕 What's New in v1.7.0:**
+> - **24 Built-in Functions** for GRL rules (Date/Time, String, Math, JSON)
+> - Intelligent preprocessing layer for function evaluation
+> - SQL wrapper functions for ad-hoc queries
+> - [Full Documentation →](Built-in-Functions)
 
 ## 📚 Documentation Structure
 
@@ -19,13 +25,15 @@ Production-ready PostgreSQL extension for executing business rules with forward/
 - **[GRL Syntax](GRL-Syntax)** - Grule Rule Language reference
 
 ### Features
+- **[Built-in Functions](Built-in-Functions)** - 24 utility functions for GRL (v1.7.0+) 🆕
 - **[Rule Repository](Rule-Repository-Overview)** - Version control for rules (v1.1.0+)
 - **[Event Triggers](Event-Trigger-Functions)** - Automatic rule execution (v1.2.0+)
 - **[Webhooks](Webhook-Overview)** - HTTP callouts from rules (v1.5.0+)
-- **[External Data Sources](Data-Source-Overview)** - Fetch data from REST APIs (v1.6.0+) 🆕
+- **[External Data Sources](Data-Source-Overview)** - Fetch data from REST APIs (v1.6.0+)
 
 ### API Reference
 - **[Core Functions](Core-Functions)** - run_rule_engine, query_backward_chaining
+- **[Built-in Functions](Built-in-Functions)** - IsValidEmail, Round, DaysSince, and 21 more 🆕
 - **[Repository Functions](Repository-Functions)** - rule_save, rule_execute_by_name
 - **[Webhook Functions](Webhook-Functions)** - HTTP callout functions
 - **[Data Source Functions](Data-Source-Functions)** - External API integration
@@ -44,16 +52,17 @@ Production-ready PostgreSQL extension for executing business rules with forward/
 - **Releases**: [Download packages](https://github.com/KSD-CO/rule-engine-postgres/releases)
 - **Benchmarks**: [Performance Results](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md) 🆕
 
-## 📊 Current Version: 1.6.0
+## 📊 Current Version: 1.7.0
 
-### What's New in 1.6.0 🆕
-- 🔌 **External Data Sources** - Fetch data from REST APIs with caching and retry
-- 🔐 **AES-256 Encryption** - Secure credential storage with pgcrypto
-- 📊 **Performance Monitoring** - Cache stats, datasource analytics
-- ⚡ **Connection Pooling** - HTTP connection reuse (10 idle/host)
-- 🔄 **Auto Retry** - Exponential backoff for failed API calls
+### What's New in 1.7.0 🆕
+- 🎯 **24 Built-in Functions** - Date/Time, String, Math, and JSON utilities
+- ⚡ **GRL Preprocessing** - Intelligent function evaluation before rule execution
+- 🔧 **SQL Wrappers** - `rule_function_call()` and `rule_function_list()`
+- ✅ **Zero Overhead** - Functions pre-evaluated with no runtime cost
+- 📚 **Full Documentation** - Complete API reference and examples
 
 ### Previous Major Releases
+- **v1.6.0** - External Data Sources with REST API integration
 - **v1.5.0** - Webhook support with HTTP callouts and retry logic
 - **v1.4.0** - Testing framework with assertions and validation
 - **v1.3.0** - Rule sets and advanced templating

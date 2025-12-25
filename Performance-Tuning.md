@@ -2,6 +2,59 @@
 
 Optimize rule-engine-postgres for maximum throughput and minimal latency.
 
+## RETE Engine Optimizations (v1.14.0+)
+
+The underlying rust-rule-engine has been upgraded to **v1.14.0** with major performance improvements:
+
+### Alpha Memory Indexing - 800x Faster Queries
+
+**What it does:** Hash-based O(1) fact filtering instead of O(n) linear scans.
+
+**Performance Results:**
+
+| Dataset Size | Linear Scan | Indexed | Speedup |
+|--------------|-------------|---------|---------|
+| 1,000 facts | 310 µs | 396 ns | **782x** |
+| 10,000 facts | 3.18 ms | 396 ns | **8,030x** |
+| 50,000 facts | 15.9 ms | 396 ns | **40,151x** 🚀 |
+
+**When to enable:**
+- ✅ Dataset > 10,000 facts
+- ✅ Read-heavy workload (queries > inserts)
+- ✅ Same fields queried repeatedly
+- ❌ Skip if < 1,000 facts or write-heavy
+
+**Memory Overhead:** ~7-9% per index (recommend 1-3 indexes max)
+
+### Beta Memory Indexing - 1,235x Faster Joins (v1.13.0+)
+
+**What it does:** Hash-based join optimization for multi-pattern rules.
+
+**Performance Results:**
+
+| Dataset Size | Nested Loop (O(n²)) | Indexed (O(n)) | Speedup |
+|--------------|---------------------|----------------|---------|
+| 100 facts | 1.00 ms | 92 µs | **11x** |
+| 1,000 facts | 113.79 ms | 672.76 µs | **169x** |
+| 5,000 facts | **2.63 seconds** | **2.13 ms** | **1,235x** 🚀 |
+
+**When to enable:**
+- ✅ **ALWAYS** - No downsides!
+- ✅ Any multi-pattern rules with joins
+
+**Memory Overhead:** ~0.1% (negligible)
+
+### Optimization Decision Matrix
+
+| Optimization | Always Use? | Best For | Memory Cost | Speedup |
+|--------------|-------------|----------|-------------|---------|
+| **Beta Indexing** | ✅ YES | Any joins | 0.1% | 11-1,235x |
+| **Alpha Indexing** | Only if >10K facts | Read-heavy | 7-9% per index | 800-40,000x |
+
+**Note:** These optimizations are automatically enabled in rust-rule-engine v1.13.0+ and benefit all rule executions through the PostgreSQL extension.
+
+---
+
 ## Benchmark Results
 
 **Baseline Performance** (PostgreSQL 17.7 on Apple Silicon):

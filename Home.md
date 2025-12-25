@@ -69,6 +69,10 @@ Production-ready PostgreSQL extension for executing business rules with **24 bui
 - **v1.2.0** - Event triggers for automatic rule execution
 - **v1.1.0** - Rule repository with versioning and audit trail
 
+### Underlying RETE Engine Updates
+- **rust-rule-engine v1.14.0** - Alpha Memory Indexing (800-40,000x speedup for filtered queries)
+- **rust-rule-engine v1.13.0** - Beta Memory Indexing (11-1,235x speedup for joins)
+
 See [CHANGELOG](https://github.com/KSD-CO/rule-engine-postgres/blob/main/CHANGELOG.md) for full history.
 
 ## ⚡ Performance

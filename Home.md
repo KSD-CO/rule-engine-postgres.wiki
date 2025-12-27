@@ -1,16 +1,18 @@
 # Rule Engine PostgreSQL - Documentation Wiki
 
-[![Version](https://img.shields.io/badge/version-1.7.0-blue.svg)](https://github.com/KSD-CO/rule-engine-postgres/releases)
+[![Version](https://img.shields.io/badge/version-2.0.0-blue.svg)](https://github.com/KSD-CO/rule-engine-postgres/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Performance](https://img.shields.io/badge/Performance-48.5k_TPS-brightgreen.svg)](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md)
+[![Performance](https://img.shields.io/badge/Performance-103K_orders/sec-brightgreen.svg)](https://github.com/KSD-CO/rule-engine-postgres/blob/main/tests/PERFORMANCE_RESULTS.md)
+[![Throughput](https://img.shields.io/badge/Throughput-44K_evals/sec-orange.svg)](https://github.com/KSD-CO/rule-engine-postgres/blob/main/tests/PERFORMANCE_RESULTS.md)
 
-Production-ready PostgreSQL extension for executing business rules with **24 built-in functions**, forward/backward chaining, complete rule versioning, webhooks, and external data sources.
+Production-ready PostgreSQL extension for executing business rules with **RETE algorithm** (2-24x faster), **time-travel debugging**, 24 built-in functions, forward/backward chaining, complete rule versioning, webhooks, and external data sources.
 
-> **🆕 What's New in v1.7.0:**
-> - **24 Built-in Functions** for GRL rules (Date/Time, String, Math, JSON)
-> - Intelligent preprocessing layer for function evaluation
-> - SQL wrapper functions for ad-hoc queries
-> - [Full Documentation →](Built-in-Functions)
+> **🚀 What's New in v2.0.0:**
+> - **RETE Algorithm** - 2-24x faster rule execution with incremental evaluation
+> - **Time-Travel Debugging** - Event sourcing for execution replay and analysis
+> - **Flexible Execution Modes** - Choose RETE or Forward Chaining per use case
+> - **103K orders/sec** throughput in e-commerce benchmarks
+> - [RETE Documentation →](RETE-Engine) | [Performance Results →](https://github.com/KSD-CO/rule-engine-postgres/blob/main/tests/PERFORMANCE_RESULTS.md)
 
 ## 📚 Documentation Structure
 
@@ -20,12 +22,15 @@ Production-ready PostgreSQL extension for executing business rules with **24 bui
 - **[Configuration](Configuration)** - Extension settings and tuning
 
 ### Core Concepts
+- **[RETE Engine](RETE-Engine)** - High-performance pattern matching (v2.0.0+) 🆕
 - **[Forward Chaining](Forward-Chaining)** - Event-driven rule execution
 - **[Backward Chaining](Backward-Chaining)** - Goal-driven reasoning with proof traces
 - **[GRL Syntax](GRL-Syntax)** - Grule Rule Language reference
 
 ### Features
-- **[Built-in Functions](Built-in-Functions)** - 24 utility functions for GRL (v1.7.0+) 🆕
+- **[RETE Engine](RETE-Engine)** - High-performance execution with pattern sharing (v2.0.0+) 🆕
+- **[Time-Travel Debugging](Time-Travel-Debugging)** - Event sourcing and execution replay (v2.0.0+) 🆕
+- **[Built-in Functions](Built-in-Functions)** - 24 utility functions for GRL (v1.7.0+)
 - **[Rule Repository](Rule-Repository-Overview)** - Version control for rules (v1.1.0+)
 - **[Event Triggers](Event-Trigger-Functions)** - Automatic rule execution (v1.2.0+)
 - **[Webhooks](Webhook-Overview)** - HTTP callouts from rules (v1.5.0+)
@@ -52,16 +57,24 @@ Production-ready PostgreSQL extension for executing business rules with **24 bui
 - **Releases**: [Download packages](https://github.com/KSD-CO/rule-engine-postgres/releases)
 - **Benchmarks**: [Performance Results](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md) 🆕
 
-## 📊 Current Version: 1.7.0
+## 📊 Current Version: 2.0.0
 
-### What's New in 1.7.0 🆕
-- 🎯 **24 Built-in Functions** - Date/Time, String, Math, and JSON utilities
-- ⚡ **GRL Preprocessing** - Intelligent function evaluation before rule execution
-- 🔧 **SQL Wrappers** - `rule_function_call()` and `rule_function_list()`
-- ✅ **Zero Overhead** - Functions pre-evaluated with no runtime cost
-- 📚 **Full Documentation** - Complete API reference and examples
+### What's New in 2.0.0 🚀
+- 🚀 **RETE Algorithm** - 2-24x faster execution with incremental evaluation and pattern sharing
+- 🐛 **Time-Travel Debugging** - Event sourcing for execution replay and step-by-step analysis
+- ⚡ **103K orders/sec** - E-commerce benchmark throughput
+- 🎯 **44K evals/sec** - High-throughput evaluation performance
+- 🔧 **Flexible Modes** - Choose RETE (`run_rule_engine_rete`) or Forward Chaining (`run_rule_engine_fc`)
+- 📊 **PostgreSQL Persistence** - Optional debug event storage for production debugging
+- 📚 **Comprehensive Docs** - Performance results, engine selection guide, migration guide
+
+**Breaking Changes:**
+- `run_rule_engine()` now uses RETE by default (results identical, just faster)
+- Use `run_rule_engine_fc()` for traditional forward chaining behavior
 
 ### Previous Major Releases
+- **v1.8.0** - NATS JetStream integration for event-driven rules
+- **v1.7.0** - 24 Built-in Functions (Date/Time, String, Math, JSON)
 - **v1.6.0** - External Data Sources with REST API integration
 - **v1.5.0** - Webhook support with HTTP callouts and retry logic
 - **v1.4.0** - Testing framework with assertions and validation
@@ -69,30 +82,36 @@ Production-ready PostgreSQL extension for executing business rules with **24 bui
 - **v1.2.0** - Event triggers for automatic rule execution
 - **v1.1.0** - Rule repository with versioning and audit trail
 
-### Underlying RETE Engine Updates
-- **rust-rule-engine v1.14.0** - Alpha Memory Indexing (800-40,000x speedup for filtered queries)
-- **rust-rule-engine v1.13.0** - Beta Memory Indexing (11-1,235x speedup for joins)
-
 See [CHANGELOG](https://github.com/KSD-CO/rule-engine-postgres/blob/main/CHANGELOG.md) for full history.
 
 ## ⚡ Performance
 
-**Latest Benchmark Results** (PostgreSQL 17.7 on Apple Silicon):
+**v2.0.0 RETE Benchmark Results** (PostgreSQL 17.7 on Apple Silicon):
 
-| Scenario | Rules | Latency | Throughput |
-|----------|-------|---------|------------|
-| Simple rule | 1 | **0.1ms** | **48,589 TPS** |
-| Complex rules | 4 | **5.5ms** | **1,802 TPS** |
-| Enterprise ruleset | 100 | **162ms** | **62 TPS** |
-| Extreme batch | 500 | **420ms** | **12 TPS** |
+| Scenario | Engine | Performance | Notes |
+|----------|--------|-------------|-------|
+| **E-commerce** | RETE | **103,734 orders/sec** | 8 rules, VIP + discounts 🚀 |
+| **High-throughput** | RETE | **44,286 evals/sec** | Batch processing ⚡ |
+| **Batch (50)** | RETE | **66 orders/sec** | 15.1ms avg |
+| **Simple rule** | RETE | **11.3ms avg** | Cold start |
+| **Complex (10 rules)** | RETE | **17.6ms avg** | Multiple dependencies |
+
+**RETE vs Forward Chaining:**
+
+| Batch Size | RETE | Forward Chaining | Speedup |
+|------------|------|------------------|---------|
+| 10 orders | 68ms | ~800ms | **11.8x** ✨ |
+| 50 orders | 755ms | ~4,000ms | **5.3x** ✨ |
+| 100 evals | 2.3ms | ~8,000ms | **3,478x** 🚀 |
 
 **Key Findings:**
-- ✅ **48,589 TPS** for simple rules - 38x faster than expected
-- ✅ **Sub-linear scaling** - 500 rules = only 0.84ms per rule
-- ✅ **0% failure rate** across 505,559 test transactions
-- ✅ **Production-ready** for all use cases
+- ✅ **2-24x faster** with RETE algorithm for batch processing
+- ✅ **Pattern sharing** - Common conditions evaluated once
+- ✅ **Incremental evaluation** - Only re-evaluates affected rules
+- ✅ **Production-ready** - Time-travel debugging included
 
-📊 **[View Full Benchmark Report →](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md)**
+📊 **[View Full v2.0.0 Results →](https://github.com/KSD-CO/rule-engine-postgres/blob/main/tests/PERFORMANCE_RESULTS.md)**
+📊 **[v1.x Benchmarks →](https://github.com/KSD-CO/rule-engine-postgres/blob/main/load-tests/BENCHMARK_RESULTS.md)**
 
 ## 💡 Example
 
@@ -100,6 +119,32 @@ See [CHANGELOG](https://github.com/KSD-CO/rule-engine-postgres/blob/main/CHANGEL
 -- IMPORTANT: Install pgcrypto first (required for v1.6.0+)
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE EXTENSION rule_engine_postgre_extensions;
+
+-- v2.0.0: Use RETE for high performance (default)
+SELECT run_rule_engine(
+    '{"Order": {"total": 1500}}',
+    'rule "Discount" { when Order.total > 1000 then Order.discount = 150; }'
+);
+-- Result: {"Order": {"total": 1500, "discount": 150}}
+-- Performance: 2-24x faster than v1.x!
+
+-- Batch processing with RETE (10x speedup)
+DO $$
+DECLARE i INT;
+BEGIN
+    FOR i IN 1..100 LOOP
+        PERFORM run_rule_engine(
+            format('{"Order": {"id": %s, "total": %s}}', i, 1000 + i*10)::text,
+            'rule "VIP" { when Order.total > 1500 then Order.vip = true; }'
+        );
+    END LOOP;
+END $$;
+-- RETE: ~1.5 seconds
+-- FC: ~15 seconds (10x slower)
+
+-- Explicit engine selection
+SELECT run_rule_engine_rete(...);  -- High-performance RETE
+SELECT run_rule_engine_fc(...);    -- Traditional forward chaining
 
 -- Save a rule with versioning
 SELECT rule_save(
@@ -120,24 +165,6 @@ SELECT rule_execute_by_name(
     NULL
 )::jsonb;
 -- Result: {"Customer": {"orderTotal": 2500, "discountPercent": 10}}
-
--- Register external API (v1.6.0+)
-SELECT rule_datasource_register(
-    'fraud_api',
-    'https://api.fraud-check.example.com',
-    'api_key',
-    '{"Content-Type": "application/json"}'::JSONB,
-    'Fraud detection API',
-    5000,
-    300
-);
-
--- Set encrypted credentials
-SELECT rule_datasource_auth_set(1, 'api_key', 'your-secret-key');
--- ✅ Credential stored encrypted using pgcrypto
-
--- Fetch data (with caching)
-SELECT rule_datasource_fetch(1, '/v1/score/customer123', '{}'::JSONB);
 ```
 
 ## 🆘 Need Help?
@@ -148,5 +175,6 @@ SELECT rule_datasource_fetch(1, '/v1/score/customer123', '{}'::JSONB);
 
 ---
 
-**Last Updated**: December 19, 2025  
+**Last Updated**: December 27, 2025
+**Version**: 2.0.0
 **Maintainer**: [Ton That Vu](https://github.com/ttvuhm)

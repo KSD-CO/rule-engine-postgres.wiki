@@ -7,11 +7,14 @@
 - [Configuration](Configuration)
 
 ## Core Concepts
+- [RETE Engine](RETE-Engine) 🚀 v2.0.0
 - [Forward Chaining](Forward-Chaining)
 - [Backward Chaining](Backward-Chaining)
 - [GRL Syntax](GRL-Syntax)
 
 ## Features
+- [Time-Travel Debugging](Time-Travel-Debugging) 🐛 v2.0.0
+- [Built-in Functions](Built-in-Functions) (v1.7.0+)
 - [Rule Repository](Rule-Repository-Overview)
 - [Event Triggers](Event-Trigger-Functions)
 - [Webhooks](Webhook-Overview) (v1.5.0+)
@@ -37,4 +40,4 @@
 
 ---
 
-**v1.7.0** | [GitHub](https://github.com/KSD-CO/rule-engine-postgres)
+**v2.0.0** 🚀 | [GitHub](https://github.com/KSD-CO/rule-engine-postgres)
